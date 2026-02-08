@@ -1,0 +1,18 @@
+load("@rules_python//python:defs.bzl", "py_binary", "py_test")
+
+py_binary(
+    name = "extract",
+    srcs = ["extract.py"],
+)
+
+py_binary(
+    name = "transform",
+    srcs = ["transform.py"],
+    deps = [":extract"],
+)
+
+py_test(
+    name = "transform_tests",
+    srcs = ["tests/test_transform.py"],
+    deps = [":extract", ":transform"],
+)
